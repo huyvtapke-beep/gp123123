@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>NORTHFALL — Survival Sandbox</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Game canvas. Three.js renders here. -->
+  <canvas id="game"></canvas>
+
+  <!-- Crosshair -->
+  <div id="crosshair" class="hidden">
+    <span class="ch-dot"></span>
+    <span class="ch-line ch-up"></span>
+    <span class="ch-line ch-down"></span>
+    <span class="ch-line ch-left"></span>
+    <span class="ch-line ch-right"></span>
+  </div>
+
+  <!-- Vignette overlay (damage / low-health pulse) -->
+  <div id="vignette"></div>
+
+  <!-- HUD: vitals -->
+  <div id="hud" class="hidden">
+    <div class="vitals">
+      <div class="bar bar-hp"><span class="label">HP</span><div class="fill" id="bar-hp"></div></div>
+      <div class="bar bar-hunger"><span class="label">FOOD</span><div class="fill" id="bar-hunger"></div></div>
+      <div class="bar bar-thirst"><span class="label">WATER</span><div class="fill" id="bar-thirst"></div></div>
+      <div class="bar bar-stamina"><span class="label">STAM</span><div class="fill" id="bar-stamina"></div></div>
+      <div class="bar bar-temp"><span class="label">TEMP</span><div class="fill" id="bar-temp"></div></div>
+    </div>
+
+    <div class="info">
+      <div id="clock">06:00</div>
+      <div id="biome">Forest</div>
+      <div id="state">Idle</div>
+    </div>
+
+    <div class="hotbar" id="hotbar"></div>
+
+    <div class="interact-prompt hidden" id="interact-prompt">[E] Interact</div>
+
+    <div id="hitmarker"></div>
+    <div id="damage-flash"></div>
+
+    <div id="kill-feed"></div>
+
+    <div id="build-mode-banner" class="hidden">BUILD MODE — [R] rotate · [1-4] tier · [LMB] place · [RMB] cancel</div>
+  </div>
+
+  <!-- Inventory panel -->
+  <div id="inventory" class="panel hidden">
+    <h2>Inventory</h2>
+    <div class="inv-grid" id="inv-grid"></div>
+    <h3>Crafting</h3>
+    <div class="craft-list" id="craft-list"></div>
+    <p class="hint">[Tab] close · drag-equip not implemented (click an item to equip)</p>
+  </div>
+
+  <!-- Main menu / start screen -->
+  <div id="menu">
+    <h1>NORTHFALL</h1>
+    <p class="subtitle">A browser survival sandbox</p>
+    <div class="controls">
+      <h3>Controls</h3>
+      <ul>
+        <li><b>WASD</b> — move · <b>Shift</b> — sprint · <b>Space</b> — jump · <b>Ctrl</b> — crouch</li>
+        <li><b>LMB</b> — attack / fire / chop / mine</li>
+        <li><b>RMB</b> — aim down sights</li>
+        <li><b>E</b> — interact · <b>R</b> — reload / rotate ghost · <b>Tab</b> — inventory</li>
+        <li><b>B</b> — build mode toggle</li>
+        <li><b>1-9</b> — hotbar slots</li>
+      </ul>
+    </div>
+    <button id="start-btn">START GAME</button>
+    <p class="tip">Click START, then click the screen to lock the mouse. Press <b>Esc</b> to release.</p>
+  </div>
+
+  <!-- Death screen -->
+  <div id="death-screen" class="hidden">
+    <h1>YOU DIED</h1>
+    <p id="death-reason"></p>
+    <button id="respawn-btn">RESPAWN</button>
+  </div>
+
+  <!-- Three.js + game (ES modules via import map) -->
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://unpkg.com/three@0.160.0/build/three.module.js"
+    }
+  }
+  </script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
